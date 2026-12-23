@@ -1,0 +1,17 @@
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/
+
+# Archivos temporales y empaquetados
+*.log
+*.zip
+tmp/
+node_modules/
+dist/
+
+# Perfiles de navegador usados en pruebas manuales
+.profile*/
