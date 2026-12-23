@@ -1,0 +1,72 @@
+﻿{
+  "manifest_version": 3,
+  "default_locale": "en",
+  "name": "__MSG_extName__",
+  "version": "1.0",
+  "description": "__MSG_extDescription__",
+  "homepage_url": "https://github.com/dxzi83/DXZ-Clipboard",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "favicon",
+    "offscreen",
+    "clipboardRead",
+    "clipboardWrite",
+    "scripting",
+    "downloads",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "i18n/es.js",
+        "i18n/en.js",
+        "i18n/i18n.js",
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "DXZ Clipboard",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Period",
+        "mac": "Command+Period"
+      },
+      "description": "__MSG_commandOpen__"
+    },
+    "toggle-pause": {
+      "description": "__MSG_commandPause__"
+    },
+    "toggle-power": {
+      "description": "__MSG_commandPower__"
+    },
+    "clear-history": {
+      "description": "__MSG_commandClear__"
+    }
+  }
+}
