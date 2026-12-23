@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark light">
+  <title>DXZ Clipboard</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>DXZ Clipboard</h1>
+    <span id="state" class="state" hidden data-i18n="state.paused">Historial en pausa</span>
+    <div class="actions">
+      <button id="favs" class="icon-btn" title="Ver solo favoritos" aria-label="Ver solo favoritos" data-i18n-title="header.favs" data-i18n-aria-label="header.favs" aria-pressed="false"></button>
+      <button id="select-btn" class="icon-btn" title="Seleccionar elementos" aria-label="Seleccionar elementos" data-i18n-title="header.select" data-i18n-aria-label="header.select" aria-pressed="false"></button>
+      <button id="pause" class="icon-btn" title="Pausar historial" aria-label="Pausar historial" data-i18n-title="header.pause" data-i18n-aria-label="header.pause"></button>
+      <button id="settings" class="icon-btn" title="Ajustes" aria-label="Ajustes" data-i18n-title="header.settings" data-i18n-aria-label="header.settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="panel"></button>
+    </div>
+  </header>
+
+  <div id="panel" class="settings" role="dialog" aria-label="Ajustes" data-i18n-aria-label="settings.title">
+    <div class="panel-head">
+      <span class="panel-title" data-i18n="settings.title">Ajustes</span>
+      <button type="button" id="panel-gear" class="icon-btn" title="Cerrar ajustes" aria-label="Cerrar ajustes" data-i18n-title="settings.close" data-i18n-aria-label="settings.close"></button>
+    </div>
+    <div class="panel-body">
+    <div class="tabsrow">
+      <div class="tabs" role="tablist" aria-label="Secciones de ajustes" data-i18n-aria-label="tabs.label">
+        <button type="button" role="tab" data-tab="ui" title="Interfaz" aria-label="Interfaz" data-i18n-title="tab.ui" data-i18n-aria-label="tab.ui" aria-selected="true"></button>
+        <button type="button" role="tab" data-tab="storage" title="Almacenamiento" aria-label="Almacenamiento" data-i18n-title="tab.storage" data-i18n-aria-label="tab.storage" aria-selected="false"></button>
+        <button type="button" role="tab" data-tab="privacy" title="Privacidad y seguridad" aria-label="Privacidad y seguridad" data-i18n-title="tab.privacy" data-i18n-aria-label="tab.privacy" aria-selected="false"></button>
+        <button type="button" role="tab" data-tab="tools" title="Herramientas" aria-label="Herramientas" data-i18n-title="tab.tools" data-i18n-aria-label="tab.tools" aria-selected="false"></button>
+        <button type="button" role="tab" data-tab="about" title="Acerca de" aria-label="Acerca de" data-i18n-title="tab.about" data-i18n-aria-label="tab.about" aria-selected="false"></button>
+      </div>
+      <button type="button" id="power" class="icon-btn power-tab" title="Desactivar" aria-label="Desactivar" data-i18n-title="power.turnOff" data-i18n-aria-label="power.turnOff" aria-pressed="false"></button>
+    </div>
+
+    <div class="pane active" data-pane="ui">
+    <div class="section" data-i18n="tab.ui">Interfaz</div>
+    <div class="row">
+      <span data-i18n="ui.language">Idioma</span>
+      <select id="opt-language" aria-label="Idioma" data-i18n-aria-label="ui.language">
+        <option value="es" data-flag="es">Español</option>
+        <option value="en" data-flag="en">English</option>
+      </select>
+    </div>
+    <div class="row theme-row">
+      <span data-i18n="ui.theme">Tema</span>
+      <div class="theme-choice" role="group" aria-label="Tema" data-i18n-aria-label="ui.theme">
+        <button type="button" data-theme-choice="dark" aria-label="Oscuro" title="Oscuro" data-i18n-aria-label="ui.themeDark" data-i18n-title="ui.themeDark" aria-pressed="true"></button>
+        <button type="button" data-theme-choice="light" aria-label="Claro" title="Claro" data-i18n-aria-label="ui.themeLight" data-i18n-title="ui.themeLight" aria-pressed="false"></button>
+      </div>
+    </div>
+
+    <div class="row">
+      <span data-i18n="ui.windowSize">Tamaño de ventana</span>
+      <select id="opt-size" aria-label="Tamaño de ventana" data-i18n-aria-label="ui.windowSize">
+        <option value="small" data-i18n="ui.sizeSmall">Pequeña</option>
+        <option value="medium" selected data-i18n="ui.sizeMedium">Media</option>
+        <option value="large" data-i18n="ui.sizeLarge">Grande</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <span data-i18n="ui.notifications">Notificaciones</span>
+      <input type="checkbox" id="opt-notify" class="switch" checked>
+    </div>
+
+    <div class="row">
+      <span data-i18n="ui.animations">Animaciones</span>
+      <span class="row-controls">
+        <button type="button" id="anim-toggle" class="icon-btn embed-toggle" title="Mostrar opciones" aria-label="Mostrar opciones" data-i18n-title="common.showOptions" data-i18n-aria-label="common.showOptions" aria-expanded="false" aria-controls="anim-list"></button>
+        <input type="checkbox" id="opt-animations" class="switch" aria-label="Animaciones" data-i18n-aria-label="ui.animations" checked>
+      </span>
+    </div>
+    <div id="anim-list" class="embed-list" hidden>
+      <div class="embed-row anim-row">
+        <span class="embed-name" data-i18n="ui.animUi">Interfaz</span>
+        <input type="checkbox" id="opt-anim-ui" class="switch" aria-label="Animaciones de la interfaz" data-i18n-aria-label="ui.animUiAria" checked>
+      </div>
+      <div class="embed-row anim-row">
+        <span class="embed-name" data-i18n="ui.animItems">Elementos</span>
+        <input type="checkbox" id="opt-anim-items" class="switch" aria-label="Animaciones de los elementos" data-i18n-aria-label="ui.animItemsAria" checked>
+      </div>
+    </div>
+
+    </div>
+
+    <div class="pane" data-pane="storage">
+    <div class="section" data-i18n="tab.storage">Almacenamiento</div>
+    <div class="usage"><span data-i18n="storage.usage">Uso estimado:</span> <strong id="usage">0 KB</strong>
+      <button type="button" id="info-usage" class="icon-btn info-btn" title="Más información" aria-label="Más información" data-i18n-title="common.moreInfo" data-i18n-aria-label="common.moreInfo" aria-expanded="false" aria-controls="info-usage-text"></button>
+    </div>
+    <p id="info-usage-text" class="hint infotip" hidden data-i18n="storage.usageReal">El tamaño real siempre será mayor.</p>
+
+    <div class="row">
+      <span><span data-i18n="storage.limit">Límite de almacenamiento</span>
+        <button type="button" id="info-limit" class="icon-btn info-btn" title="Más información" aria-label="Más información" data-i18n-title="common.moreInfo" data-i18n-aria-label="common.moreInfo" aria-expanded="false" aria-controls="info-limit-text"></button>
+      </span>
+      <select id="opt-limit" aria-label="Límite de almacenamiento" data-i18n-aria-label="storage.limit">
+        <option value="0" data-i18n="storage.limitNone">Sin límite</option>
+        <option value="50">50 MB</option>
+        <option value="100">100 MB</option>
+        <option value="250">250 MB</option>
+        <option value="500">500 MB</option>
+        <option value="1000">1 GB</option>
+      </select>
+    </div>
+    <p id="info-limit-text" class="hint infotip" hidden data-i18n="storage.limitHelp">Cuando sobrepase el límite, borrará los elementos más antiguos.</p>
+
+    <div class="row">
+      <span><span data-i18n="storage.imageSize">Tamaño de las imágenes</span>
+        <button type="button" id="info-image-mode" class="icon-btn info-btn" title="Más información" aria-label="Más información" data-i18n-title="common.moreInfo" data-i18n-aria-label="common.moreInfo" aria-expanded="false" aria-controls="image-mode-help"></button>
+      </span>
+      <select id="opt-image-mode" aria-label="Tamaño de las imágenes" data-i18n-aria-label="storage.imageSize">
+        <option value="save" data-i18n="storage.imageSave">Ahorrar espacio</option>
+        <option value="original" data-i18n="storage.imageOriginal">Conservar originales</option>
+      </select>
+    </div>
+    <p id="image-mode-help" class="hint infotip" hidden data-i18n-html="storage.imageHelpHtml"><strong>Ahorrar espacio:</strong> reduce el peso de las imágenes que superan los 4 MB: las recomprime en WebP y, si superan los 2400 px de lado, las redimensiona. <strong>Conservar originales:</strong> guarda las imágenes en su formato y tamaño originales, sin reducirlas.</p>
+
+    <div class="row">
+      <span><span data-i18n="storage.purgeAfter">Borrar elementos después de</span>
+        <button type="button" id="info-purge" class="icon-btn info-btn" title="Más información" aria-label="Más información" data-i18n-title="common.moreInfo" data-i18n-aria-label="common.moreInfo" aria-expanded="false" aria-controls="info-purge-text"></button>
+      </span>
+      <select id="opt-purge" aria-label="Borrar elementos después de" data-i18n-aria-label="storage.purgeAfter">
+        <option value="0" data-i18n="storage.purgeNever">Nunca</option>
+        <option value="7" data-i18n="storage.days7">7 días</option>
+        <option value="30" data-i18n="storage.days30">30 días</option>
+        <option value="90" data-i18n="storage.days90">90 días</option>
+      </select>
+    </div>
+    <p id="info-purge-text" class="hint infotip" hidden data-i18n="storage.purgeHelp">Los favoritos y fijados no se borrarán nunca.</p>
+
+    <div class="row">
+      <span><span data-i18n="storage.backupAuto">Copia de seguridad automática</span>
+        <button type="button" id="info-backup" class="icon-btn info-btn" title="Más información" aria-label="Más información" data-i18n-title="common.moreInfo" data-i18n-aria-label="common.moreInfo" aria-expanded="false" aria-controls="backup-info"></button>
+      </span>
+      <select id="opt-backup" aria-label="Copia de seguridad automática" data-i18n-aria-label="storage.backupAuto">
+        <option value="0" data-i18n="storage.purgeNever">Nunca</option>
+        <option value="7" data-i18n="storage.backupEvery7">Cada 7 días</option>
+        <option value="30" data-i18n="storage.backupEvery30">Cada 30 días</option>
+      </select>
+    </div>
+    <p class="hint infotip" id="backup-info" hidden data-i18n="storage.backupInfo">Se guarda en tu carpeta de Descargas como «dxzc-save-AAAA-MM-DD.json» (con la fecha de la copia). Cada copia es un archivo nuevo; para restaurarla, usa Importar.</p>
+
+    <div class="label" data-i18n="storage.backupLabel">Copia de seguridad</div>
+    <div class="btnrow">
+      <button type="button" id="export-btn" class="ghost" data-i18n="storage.export">Exportar</button>
+      <button type="button" id="import-btn" class="ghost" data-i18n="storage.import">Importar</button>
+    </div>
+    <input type="file" id="import-file" accept=".json,application/json" hidden>
+
+    <button type="button" id="clear-all" class="danger" data-i18n="storage.clearAll">Borrar historial</button>
+    </div>
+
+    <div class="pane" data-pane="privacy">
+    <div class="section" data-i18n="privacy.title">Privacidad y seguridad</div>
+    <div class="row">
+      <span><span data-i18n="privacy.watch">Detectar fuera del navegador</span>
+        <button type="button" id="info-watch" class="icon-btn info-btn" title="Más información" aria-label="Más información" data-i18n-title="common.moreInfo" data-i18n-aria-label="common.moreInfo" aria-expanded="false" aria-controls="info-watch-text"></button>
+      </span>
+      <input type="checkbox" id="opt-watch" class="switch" checked>
+    </div>
+    <p id="info-watch-text" class="hint infotip" hidden data-i18n-html="privacy.watchHelpHtml">
+      <span><strong>Activado:</strong> guarda también lo que copies fuera del navegador: texto, enlaces e imágenes (si «Detectar imágenes» está activado), incluidas las capturas de pantalla. El portapapeles se revisa cada segundo.</span>
+      <span><strong>Desactivado:</strong> solo guarda lo que copies dentro del navegador (páginas, barra de direcciones o páginas internas). <strong>Sí detecta capturas de pantalla, pero solo si se copian dentro del navegador</strong> (con el navegador enfocado); no detecta lo copiado en otras aplicaciones.</span>
+    </p>
+    <div class="row">
+      <span data-i18n="privacy.images">Detectar imágenes</span>
+      <input type="checkbox" id="opt-images" class="switch" checked>
+    </div>
+    <div class="row">
+      <span data-i18n="privacy.passwords">Detectar campos de contraseñas</span>
+      <input type="checkbox" id="opt-pass" class="switch">
+    </div>
+
+    <div class="label" data-i18n="privacy.exclude">Excluir sitios</div>
+    <textarea id="opt-exclude" rows="3" spellcheck="false" placeholder="banco.com" aria-label="Sitios excluidos" data-i18n-aria-label="privacy.excludedAria"></textarea>
+    <p class="hint" data-i18n="privacy.excludeHint">Un sitio por línea. No se guarda lo que copies en ellos.</p>
+
+    </div>
+
+    <div class="pane" data-pane="tools">
+    <div class="section" data-i18n="tools.title">Herramientas</div>
+    <div class="row">
+      <span data-i18n="tools.middle">Botón central del ratón</span>
+      <select id="opt-middle" aria-label="Función del botón central del ratón" data-i18n-aria-label="tools.middleAria">
+        <option value="delete" data-i18n="tools.middleDelete">Borrar elemento</option>
+        <option value="open" data-i18n="tools.middleOpen">Abrir enlace copiado</option>
+      </select>
+    </div>
+    <div class="row">
+      <span><span data-i18n="tools.clean">Limpiar enlaces</span>
+        <button type="button" id="info-clean" class="icon-btn info-btn" title="Más información" aria-label="Más información" data-i18n-title="common.moreInfo" data-i18n-aria-label="common.moreInfo" aria-expanded="false" aria-controls="info-clean-text"></button>
+      </span>
+      <input type="checkbox" id="opt-clean" class="switch">
+    </div>
+    <p id="info-clean-text" class="hint infotip" hidden data-i18n-html="tools.cleanHelpHtml">
+      <span><strong>Activado:</strong> al copiar un enlace, quita los parámetros de seguimiento (<strong>utm_</strong>, <strong>fbclid</strong>, <strong>gclid</strong>, <strong>igsh</strong>…) y lo guarda ya limpio. Además, deja ese enlace limpio en el portapapeles, el original no se conserva.</span>
+    </p>
+    <div class="row">
+      <span><span data-i18n="tools.embeds">Reparar embeds</span>
+        <button type="button" id="info-embeds" class="icon-btn info-btn" title="Más información" aria-label="Más información" data-i18n-title="common.moreInfo" data-i18n-aria-label="common.moreInfo" aria-expanded="false" aria-controls="info-embeds-text"></button>
+      </span>
+      <span class="row-controls">
+        <button type="button" id="embed-toggle" class="icon-btn embed-toggle" title="Mostrar opciones" aria-label="Mostrar opciones" data-i18n-title="common.showOptions" data-i18n-aria-label="common.showOptions" aria-expanded="false" aria-controls="embed-list"></button>
+        <input type="checkbox" id="opt-embeds" class="switch" aria-label="Reparar embeds" data-i18n-aria-label="tools.embeds">
+      </span>
+    </div>
+    <p id="info-embeds-text" class="hint infotip" hidden data-i18n="tools.embedsHelp">
+      Reemplaza los enlaces de X, TikTok e Instagram por versiones compatibles al copiarlos, para mejorar la vista previa de fotos y vídeos en varias aplicaciones (Discord, WhatsApp, Telegram).
+    </p>
+    <div id="embed-list" class="embed-list" hidden>
+      <div class="embed-row">
+        <span class="embed-ic" id="embed-ic-x" aria-hidden="true"></span>
+        <span class="embed-name">X / Twitter</span>
+        <span class="embed-conv" title="x.com → fxtwitter.com">
+          <span class="embed-from">x.com</span>
+          <span class="embed-arrow" aria-hidden="true"></span>
+          <span class="embed-to">fxtwitter</span>
+        </span>
+        <input type="checkbox" id="opt-embed-x" class="switch" aria-label="Convertir enlaces de X / Twitter" data-i18n-aria-label="tools.convertX">
+      </div>
+      <div class="embed-row">
+        <span class="embed-ic" id="embed-ic-tiktok" aria-hidden="true"></span>
+        <span class="embed-name">TikTok</span>
+        <span class="embed-conv" title="tiktok.com → tiktokfix.com">
+          <span class="embed-from">tiktok.com</span>
+          <span class="embed-arrow" aria-hidden="true"></span>
+          <span class="embed-to">tiktokfix</span>
+        </span>
+        <input type="checkbox" id="opt-embed-tiktok" class="switch" aria-label="Convertir enlaces de TikTok" data-i18n-aria-label="tools.convertTikTok">
+      </div>
+      <div class="embed-row">
+        <span class="embed-ic" id="embed-ic-instagram" aria-hidden="true"></span>
+        <span class="embed-name">Instagram</span>
+        <span class="embed-conv" title="instagram.com → oginstagram.com">
+          <span class="embed-from">instagram.com</span>
+          <span class="embed-arrow" aria-hidden="true"></span>
+          <span class="embed-to">oginstagram</span>
+        </span>
+        <input type="checkbox" id="opt-embed-instagram" class="switch" aria-label="Convertir enlaces de Instagram" data-i18n-aria-label="tools.convertInstagram">
+      </div>
+    </div>
+    <div class="row">
+      <span data-i18n="tools.shortcuts">Accesos directos</span>
+      <button type="button" id="open-shortcuts" class="icon-btn" title="Abrir accesos directos" aria-label="Abrir accesos directos" data-i18n-title="tools.openShortcuts" data-i18n-aria-label="tools.openShortcuts"></button>
+    </div>
+    </div>
+
+    <div class="pane" data-pane="about">
+    <div class="section" data-i18n="about.title">Acerca de</div>
+    <div class="usage"><span data-i18n="about.version">Versión</span> <strong id="about-version"></strong></div>
+    <a id="about-github" class="about-link" data-icon="github" href="https://github.com/dxzi83/DXZ-Clipboard" target="_blank" rel="noopener noreferrer" title="Abrir DXZ Clipboard en GitHub" data-i18n-title="about.githubTitle">
+      <span class="about-link-ic" aria-hidden="true"></span>
+      <span class="about-link-txt">
+        <strong>GitHub</strong>
+        <span>dxzi83/DXZ-Clipboard</span>
+      </span>
+      <span class="about-link-out" aria-hidden="true"></span>
+    </a>
+    </div>
+    </div>
+  </div>
+
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscar" aria-label="Buscar" data-i18n-placeholder="search.placeholder" data-i18n-aria-label="search.aria" autocomplete="off" autofocus>
+    <button id="filter-btn" class="icon-btn filter-btn" title="Filtros" aria-label="Filtros" data-i18n-title="filters.title" data-i18n-aria-label="filters.title" aria-haspopup="dialog" aria-expanded="false" aria-controls="filters">
+      <span id="filter-badge" class="badge" hidden>0</span>
+    </button>
+
+    <div id="filters" class="settings filters" role="dialog" aria-label="Filtros" data-i18n-aria-label="filters.title">
+      <div class="filters-body">
+        <div class="section" data-i18n="filters.date">Fecha</div>
+        <div class="chips" data-filter="date">
+          <button type="button" data-value="any" aria-pressed="true" data-i18n="filters.any">Cualquiera</button>
+          <button type="button" data-value="today" aria-pressed="false" data-i18n="filters.today">Hoy</button>
+          <button type="button" data-value="7d" aria-pressed="false" data-i18n="filters.7d">7 días</button>
+          <button type="button" data-value="30d" aria-pressed="false" data-i18n="filters.30d">30 días</button>
+        </div>
+        <div class="row filters-dayrow">
+          <span data-i18n="filters.specificDay">Día concreto</span>
+          <span class="day-controls">
+            <input type="date" id="f-day" aria-label="Día concreto" data-i18n-aria-label="filters.specificDay">
+            <select id="f-daymode" aria-label="Relación con la fecha elegida" title="Relación con la fecha elegida" data-i18n-aria-label="filters.dayRelation" data-i18n-title="filters.dayRelation">
+              <option value="during" data-i18n="filters.during">Durante</option>
+              <option value="before" data-i18n="filters.before">Antes</option>
+              <option value="after" data-i18n="filters.after">Después</option>
+            </select>
+          </span>
+        </div>
+
+        <div class="section" data-i18n="filters.age">Por antigüedad</div>
+        <select id="f-order" aria-label="Orden por antigüedad" data-i18n-aria-label="filters.ageAria">
+          <option value="desc" data-i18n="filters.newest">Más reciente</option>
+          <option value="asc" data-i18n="filters.oldest">Más antiguo</option>
+        </select>
+
+        <div class="section" data-i18n="filters.type">Tipo</div>
+        <div class="chips" data-filter="type">
+          <button type="button" data-value="all" aria-pressed="true" data-i18n="filters.typeAll">Todos</button>
+          <button type="button" data-value="text" aria-pressed="false" data-i18n="filters.typeText">Texto</button>
+          <button type="button" data-value="code" aria-pressed="false" data-i18n="filters.typeCode">Código</button>
+          <button type="button" data-value="link" aria-pressed="false" data-i18n="filters.typeLink">Enlace</button>
+          <button type="button" data-value="image" aria-pressed="false" data-i18n="filters.typeImage">Imagen</button>
+        </div>
+
+        <div class="section" data-i18n="filters.site">Sitio</div>
+        <select id="f-site" aria-label="Sitio" data-i18n-aria-label="filters.site"></select>
+
+        <div class="section" data-i18n="filters.items">Elementos</div>
+        <select id="f-fav" aria-label="Elementos" data-i18n-aria-label="filters.items">
+          <option value="all" data-i18n="filters.favAll">Todos</option>
+          <option value="yes" data-i18n="filters.favOnly">Favoritos</option>
+          <option value="no" data-i18n="filters.favNot">No favoritos</option>
+        </select>
+
+        <div class="fgroup" id="f-tags-group">
+          <div class="section" data-i18n="filters.tag">Etiqueta</div>
+          <div class="chips" id="f-tags" data-filter="tag"></div>
+          <button type="button" id="f-tags-manage" class="ghost tags-manage" aria-expanded="false" aria-controls="f-tags-manager" data-i18n="filters.manageTags">Gestionar etiquetas</button>
+          <div id="f-tags-manager" class="tagmanager" hidden>
+            <button type="button" id="tag-new" class="ghost" data-i18n="filters.createTag">+ Crear etiqueta</button>
+            <div id="tag-form" class="editor" hidden></div>
+            <div id="tag-list" class="taglist"></div>
+            <p id="tag-empty" class="hint" data-i18n="filters.tagEmpty">Todavía no hay etiquetas. Crea una aquí o añádela desde las acciones de una tarjeta.</p>
+          </div>
+        </div>
+
+        <button type="button" id="f-reset" class="ghost" disabled data-i18n="filters.reset">Limpiar filtros</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="selbar" class="selbar" hidden>
+    <div class="selrow">
+      <span id="sel-count" class="selcount">0 seleccionados</span>
+      <div class="selbtns">
+        <button type="button" id="sel-all" class="icon-btn"></button>
+        <button type="button" id="sel-fav" class="icon-btn"></button>
+        <button type="button" id="sel-tag" class="icon-btn"></button>
+        <button type="button" id="sel-del" class="icon-btn danger-btn"></button>
+        <button type="button" id="sel-cancel" class="icon-btn"></button>
+      </div>
+    </div>
+    <div id="sel-tags" class="seltags" hidden></div>
+  </div>
+
+  <main id="list" aria-live="polite"></main>
+
+  <nav id="pager" class="pager" aria-label="Paginación del historial" data-i18n-aria-label="pager.label" hidden></nav>
+
+  <div id="undo" class="undo" role="status" hidden>
+    <span id="undo-ic" class="undo-ic" aria-hidden="true"></span>
+    <span id="undo-msg"></span>
+    <button type="button" id="undo-btn" data-i18n="undo.restore">Deshacer</button>
+  </div>
+  <div id="toast" role="status"></div>
+  <script src="shared.js"></script>
+  <script src="i18n/es.js"></script>
+  <script src="i18n/en.js"></script>
+  <script src="i18n/i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
