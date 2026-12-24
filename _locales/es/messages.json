@@ -1,0 +1,26 @@
+{
+  "extName": {
+    "message": "DXZ Clipboard - Historial de portapapeles, limpiador de enlaces y embeds",
+    "description": "Nombre de la extensión que se muestra en el navegador y la tienda"
+  },
+  "extDescription": {
+    "message": "Guarda textos, código, enlaces e imágenes en un historial privado. Limpia enlaces, repara embeds y previsualízalos.",
+    "description": "Descripción de la extensión que se muestra en el navegador y la tienda"
+  },
+  "commandOpen": {
+    "message": "Abrir DXZ Clipboard",
+    "description": "Descripción del atajo de teclado"
+  },
+  "commandPause": {
+    "message": "Pausar/Reanudar historial",
+    "description": "Descripción del atajo de teclado"
+  },
+  "commandPower": {
+    "message": "Desactivar/Activar extensión",
+    "description": "Descripción del atajo de teclado"
+  },
+  "commandClear": {
+    "message": "Borrar historial",
+    "description": "Descripción del atajo de teclado"
+  }
+}

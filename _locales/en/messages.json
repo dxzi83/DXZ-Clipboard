@@ -1,0 +1,26 @@
+{
+  "extName": {
+    "message": "DXZ Clipboard - Clipboard History, Link Cleaner & Embed Fixer",
+    "description": "Extension name shown in the browser and the store"
+  },
+  "extDescription": {
+    "message": "Save text, code, links and images in a private clipboard history. Clean links, repair embeds and preview them.",
+    "description": "Extension description shown in the browser and the store"
+  },
+  "commandOpen": {
+    "message": "Open DXZ Clipboard",
+    "description": "Keyboard shortcut description"
+  },
+  "commandPause": {
+    "message": "Pause/Resume history",
+    "description": "Keyboard shortcut description"
+  },
+  "commandPower": {
+    "message": "Disable/enable extension",
+    "description": "Keyboard shortcut description"
+  },
+  "commandClear": {
+    "message": "Delete history",
+    "description": "Keyboard shortcut description"
+  }
+}
