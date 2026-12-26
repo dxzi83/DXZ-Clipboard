@@ -6,7 +6,7 @@ DXZ Clipboard is an extension for Chromium-based browsers (Brave, Chrome, Edge�
 
 **Version 1.0** · Manifest V3 · **English** / [Español](README.es.md) · [GPL-3.0](LICENSE) + [trademark notice](TRADEMARK.md)
 
-[**Install DXZ Clipboard**](#installation) · Available in English and Spanish.
+[**Install DXZ Clipboard**](#installation)
 
 <img src="docs/images/history-en.png" width="390" alt="DXZ Clipboard history in English, with text, link and image cards, tags and search">
 
@@ -63,8 +63,6 @@ DXZ Clipboard is an extension for Chromium-based browsers (Brave, Chrome, Edge�
 | Settings → Tools |
 | --- |
 | <img src="docs/images/settings-tools-en.png" width="390" alt="Tools: middle button, clean links, repair embeds and shortcuts"> |
-
-The interface is available in English and Spanish. See the [Spanish README](README.es.md) for the Spanish version.
 
 ## Installation
 
@@ -135,12 +133,10 @@ DXZ-Clipboard/
 ├─ i18n/                  UI strings (es.js, en.js, i18n.js)
 ├─ _locales/              Manifest description and shortcuts (es, en)
 ├─ icons/                 Extension icons
-├─ docs/images/           Screenshots used in the READMEs
+├─ docs/images/           Documentation screenshots
 ├─ docs/store/            Chrome Web Store screenshots and promotional images
-├─ README.md / README.es.md
 ├─ PRIVACY.md
 ├─ TRADEMARK.md
-├─ STORE.md                Chrome Web Store listing copy and submission checklist (Spanish)
 └─ LICENSE                GPL-3.0
 ```
 
@@ -149,7 +145,7 @@ DXZ-Clipboard/
 - There is no build step or dependency: edit the files and reload the extension in the browser.
 - When adding UI strings, add the same key to both `i18n/es.js` and `i18n/en.js`. Manifest strings belong in `_locales/es` and `_locales/en`.
 - Animations must respect the extension's own **Animations** setting (`data-anim`, `data-anim-ui`, `data-anim-items`), not the OS `prefers-reduced-motion` preference.
-- If you change what data is stored or which requests are made, update [PRIVACY.md](PRIVACY.md) and this README.
+- If you change what data is stored or which requests are made, document it in [PRIVACY.md](PRIVACY.md).
 
 ## License and brand
 
@@ -159,7 +155,6 @@ The **DXZ Clipboard** name, its logo and the icons in `icons/` are not licensed 
 
 ## Links
 
-- [README en español](README.es.md)
 - [Privacy policy](PRIVACY.md)
 - [Trademark notice](TRADEMARK.md)
 - [Releases and downloads](https://github.com/dxzi83/DXZ-Clipboard/releases)

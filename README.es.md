@@ -6,7 +6,7 @@ DXZ Clipboard es una extensión para navegadores basados en Chromium (Brave, Chr
 
 **Versión 1.0** · Manifest V3 · [English](README.md) / **Español** · [GPL-3.0](LICENSE) + [aviso de marca](TRADEMARK.md)
 
-[**Instalar DXZ Clipboard**](#instalación) · Disponible en inglés y español.
+[**Instalar DXZ Clipboard**](#instalación)
 
 <img src="docs/images/history-es.png" width="390" alt="Historial de DXZ Clipboard en español, con tarjetas de texto, enlaces e imágenes, etiquetas y búsqueda">
 
@@ -63,8 +63,6 @@ DXZ Clipboard es una extensión para navegadores basados en Chromium (Brave, Chr
 | Ajustes → Herramientas |
 | --- |
 | <img src="docs/images/settings-tools-es.png" width="390" alt="Herramientas: botón central, limpiar enlaces, reparar embeds y accesos directos"> |
-
-La interfaz está disponible en inglés y español. Consulta el [README en inglés](README.md) para la versión en inglés.
 
 ## Instalación
 
@@ -135,12 +133,10 @@ DXZ-Clipboard/
 ├─ i18n/                  Textos de la interfaz (es.js, en.js, i18n.js)
 ├─ _locales/              Descripción y atajos del manifiesto (es, en)
 ├─ icons/                 Iconos de la extensión
-├─ docs/images/           Capturas usadas en los README
+├─ docs/images/           Capturas de documentación
 ├─ docs/store/            Capturas y promocionales para Chrome Web Store
-├─ README.md / README.es.md
 ├─ PRIVACY.md
 ├─ TRADEMARK.md
-├─ STORE.md                Textos y lista de envío a Chrome Web Store
 └─ LICENSE                GPL-3.0
 ```
 
@@ -149,7 +145,7 @@ DXZ-Clipboard/
 - No hay paso de compilación ni dependencias: edita los archivos y recarga la extensión en el navegador.
 - Al añadir textos a la interfaz, añade la misma clave a `i18n/es.js` y `i18n/en.js`. Los textos del manifiesto van en `_locales/es` y `_locales/en`.
 - Las animaciones deben respetar el ajuste propio **Animaciones** de la extensión (`data-anim`, `data-anim-ui`, `data-anim-items`), no la preferencia del sistema `prefers-reduced-motion`.
-- Si cambias qué datos se guardan o qué peticiones se hacen, actualiza [PRIVACY.md](PRIVACY.md) y este README.
+- Si cambias qué datos se guardan o qué peticiones se hacen, documéntalo en [PRIVACY.md](PRIVACY.md).
 
 ## Licencia y marca
 
@@ -159,7 +155,6 @@ El nombre **DXZ Clipboard**, su logotipo y los iconos de `icons/` no se ceden pa
 
 ## Enlaces
 
-- [English README](README.md)
 - [Política de privacidad](PRIVACY.md)
 - [Aviso de marca](TRADEMARK.md)
 - [Releases y descargas](https://github.com/dxzi83/DXZ-Clipboard/releases)
