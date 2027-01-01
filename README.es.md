@@ -6,7 +6,7 @@ DXZ Clipboard es una extensión para navegadores basados en Chromium (Brave, Chr
 
 **Versión 1.0** · Manifest V3 · [English](README.md) / **Español** · [GPL-3.0](LICENSE) + [aviso de marca](TRADEMARK.md)
 
-[**Instalar DXZ Clipboard**](#instalación)
+[**Instalar DXZ Clipboard**](https://chromewebstore.google.com/detail/oolcpekdondnkbnojhdhgidcijjelnmn)
 
 <img src="docs/images/history-es.png" width="390" alt="Historial de DXZ Clipboard en español, con tarjetas de texto, enlaces e imágenes, etiquetas y búsqueda">
 
@@ -65,6 +65,15 @@ DXZ Clipboard es una extensión para navegadores basados en Chromium (Brave, Chr
 | <img src="docs/images/settings-tools-es.png" width="390" alt="Herramientas: botón central, limpiar enlaces, reparar embeds y accesos directos"> |
 
 ## Instalación
+
+### Chrome Web Store (recomendado)
+
+1. Abre la [página de DXZ Clipboard en Chrome Web Store](https://chromewebstore.google.com/detail/oolcpekdondnkbnojhdhgidcijjelnmn).
+2. Pulsa **Añadir a Chrome** y confirma.
+
+Las actualizaciones se instalan automáticamente. Funciona en Chrome, Brave, Edge, Opera y otros navegadores basados en Chromium compatibles con las extensiones de Chrome Web Store.
+
+### Instalación manual desde GitHub
 
 La extensión no necesita compilación ni dependencias: los archivos del repositorio son la extensión lista para cargar.
 
@@ -155,6 +164,7 @@ El nombre **DXZ Clipboard**, su logotipo y los iconos de `icons/` no se ceden pa
 
 ## Enlaces
 
+- [Chrome Web Store](https://chromewebstore.google.com/detail/oolcpekdondnkbnojhdhgidcijjelnmn)
 - [Política de privacidad](PRIVACY.md)
 - [Aviso de marca](TRADEMARK.md)
 - [Releases y descargas](https://github.com/dxzi83/DXZ-Clipboard/releases)
